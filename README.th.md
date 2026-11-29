@@ -49,7 +49,7 @@ Traffic Lab เป็นแอปเดสก์ท็อปบน Windows ส�
 1. โคลนโปรเจกต์และติดตั้งแพ็กเกจ
 
 	```powershell
-	git clone <your-repository-url> traffic-lab
+	git clone https://github.com/ffe111/traffic-lab.git traffic-lab
 	cd traffic-lab
 	npm ci
 	```

@@ -51,7 +51,7 @@ You need Windows, [Node.js](https://nodejs.org/) (tested with 24), and a network
 1. Clone the repository and install the dependencies.
 
 	```powershell
-	git clone <your-repository-url> traffic-lab
+	git clone https://github.com/ffe111/traffic-lab.git traffic-lab
 	cd traffic-lab
 	npm ci
 	```
