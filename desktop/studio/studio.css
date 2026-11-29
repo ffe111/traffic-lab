@@ -1,0 +1,28 @@
+:root{color-scheme:dark;background:#0d2028;color:#f0f7f5;font:15px/1.5 system-ui,'Leelawadee UI',sans-serif;--line:#2b4650;--muted:#b3c9c7;--mint:#99e6ca}
+*{box-sizing:border-box}body{margin:0}h1,h2,p{margin:0}h1{font-size:1.3rem}h2{font-size:1.05rem}
+.rail{width:400px;height:100vh;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--line)}
+.identity{display:flex;align-items:center;gap:10px}.brand{font-weight:850;background:var(--mint);color:#113831;border-radius:8px;padding:9px 10px}
+.kicker{font-size:.7rem;color:var(--mint);letter-spacing:.12em;font-weight:750}
+.card{background:#132c35;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.camera-name{font-size:1.1rem;font-weight:750;overflow-wrap:anywhere}
+.camera-name.live{color:var(--mint)}
+.actions{display:flex;gap:8px}.actions button{flex:1}
+.toolbar{display:flex;gap:8px}.toolbar button{flex:1}
+select,input,button{font:inherit;background:#17333d;color:inherit;border:1px solid #456570;border-radius:8px;padding:7px 10px}
+button{cursor:pointer;font-weight:650}button:hover:not(:disabled){border-color:var(--mint)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button.record{border-color:#b57278;color:#ffd0d0}
+body[data-phase='ready'] #status{color:var(--mint)}body[data-phase='error'] #status{color:#ffc0a8}
+.notice{color:var(--mint);font-size:.88rem}.notice:empty{display:none}
+#recording,#recent{list-style:none;margin:0;padding:0}
+#recording li{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#0f252e;border:1px solid #b57278;border-radius:8px}
+#recording .who{flex:1;min-width:0;overflow-wrap:anywhere}#recording .who small{display:block;color:#ffa7af}
+#recording .dot{width:10px;height:10px;border-radius:50%;background:#ff6b78;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.muted{font-size:.85rem;color:var(--muted)}
+.library{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.library-filters select,.library-filters input[type='date']{width:100%;min-width:0;margin-bottom:4px}
+.library li{margin:7px 0}
+.capture{display:block;width:100%;text-align:left;background:#0f252e;white-space:normal}.capture small{display:block;color:var(--muted);font-weight:400}
+#file-message:empty{display:none}[hidden]{display:none!important}

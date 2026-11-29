@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic Lab · ทดลองนับรถ</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="{{ url_for('static', filename='traffic.css') }}">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  {% if has_hls %}<script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js" integrity="sha384-z+tuLqMWl1/cPv7O+39RO0EURSNvorimpcCaMgeNwU+qFBx+AlUIl7jaAwg0cYil" crossorigin="anonymous"></script>{% endif %}
+  <script defer src="{{ url_for('static', filename='traffic.js') }}"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap brand"><span class="mark" aria-hidden="true">TL</span> Traffic Lab <span class="tag">LOCAL · PoC</span></div></header>
+  <main class="wrap">
+    <div class="intro"><p class="eyebrow">PATTAYA CAMERA MAP / VIDEO ANALYSIS</p><h1>แผนที่กล้องและห้องทดลองนับรถ</h1><p>เลือกจุดจากแผนที่ แล้วใช้คลิปที่มีสิทธิ์ประมวลผลเพื่อทดลองนับรถและเตรียมข้อมูล</p></div>
+    <section class="card" aria-labelledby="map-title">
+      <div class="section-head"><div><p class="eyebrow">01 / จุดกล้อง</p><h2 id="map-title">ค้นหาจุดกล้องพัทยา</h2></div>
+        <a class="button outline" href="https://livestream.pattaya.go.th/" target="_blank" rel="noopener noreferrer">เปิดเว็บต้นทาง ↗</a>
+      </div>
+      <div class="map-layout">
+        <div id="map" aria-label="แผนที่ตำแหน่งกล้องพัทยา"><p id="no-map" class="map-note" hidden>โหลดแผนที่พื้นหลังไม่ได้ ยังเลือกกล้องจากรายการได้</p></div>
+        <aside class="directory" aria-label="รายการกล้อง">
+          <label for="search">ค้นหาด้วยรหัสกล้องหรือสถานที่</label>
+          <input id="search" type="search" placeholder="เช่น CC-003 หรือ เพนียดช้าง">
+          <div class="inline between"><p id="camera-count" class="muted" role="status">กำลังโหลดรายการ…</p><button type="button" id="reload" class="text-button" hidden>ลองใหม่</button></div>
+          <ul id="cameras" aria-label="ผลการค้นหากล้อง"></ul>
+          <button id="more" class="text-button" type="button" hidden>แสดงรายการเพิ่ม</button>
+        </aside>
+      </div>
+      <div class="inline-player" id="inline-player" hidden>
+        <div class="inline between"><strong id="live-title"></strong>
+          <button type="button" class="button outline small" id="live-toggle">หยุดภาพสด</button>
+        </div>
+        <video id="live-video" controls muted playsinline preload="none" crossorigin="anonymous" hidden></video>
+        <p id="live-message" class="muted" role="status"></p>
+      </div>
+      <div class="camera-handoff" id="live-handoff" hidden>
+        <div><p class="eyebrow">ดูภาพสดของกล้องที่เลือก</p><p id="map-selected" role="status"></p>
+          <p class="muted">กล้องนี้ยังไม่มีสตรีมสำหรับเปิดใน Traffic Lab หากต้องการดูบนเว็บพัทยา ให้ค้นหากล้องด้วยรหัสด้านข้าง</p>
+        </div>
+        <div class="handoff-actions">
+          <label class="camera-code" for="live-camera-code">รหัสกล้อง <input id="live-camera-code" type="text" readonly></label>
+          <button class="button outline small" type="button" id="copy-camera">คัดลอกรหัส</button>
+          <a class="button primary" id="official-live" href="https://livestream.pattaya.go.th/" target="_blank" rel="noopener noreferrer">เปิดเว็บพัทยาเพื่อดูภาพสด ↗</a>
+          <p id="copy-feedback" class="muted" role="status"></p>
+        </div>
+      </div>
+      <p class="footnote">เปิดภาพในหน้านี้ได้เฉพาะกล้องที่ตั้งค่าสตรีมที่ได้รับอนุญาต ส่วนที่ใช้รัน AI ด้านล่างรับเฉพาะไฟล์คลิป · <a href="https://livestream.pattaya.go.th/terms" rel="noopener noreferrer" target="_blank">ข้อกำหนดการใช้</a></p>
+    </section>
+
+    <section class="card" aria-labelledby="run-title">
+      <div class="section-head"><div><p class="eyebrow">02 / ทดลองด้วยคลิป</p><h2 id="run-title">วางเส้นและรันนับรถ</h2></div></div>
+      <form id="run-form" class="run-layout" data-model-ready="{{ '1' if model_ready else '0' }}">
+        <div>
+          <fieldset class="modes">
+            <legend>เลือกแหล่งคลิป</legend>
+            <label><input type="radio" name="mode" value="demo" checked> คลิปสาธิต</label>
+            <label><input type="radio" name="mode" value="upload" {% if not model_ready %}disabled{% endif %}> คลิปจากเครื่อง</label>
+          </fieldset>
+          {% if not model_ready %}<p class="muted">ยังไม่พบ <code>.local/yolox.onnx</code> ดูวิธีติดตั้งโมเดลใน README หรือทดลองคลิปสาธิตได้ทันที</p>{% endif %}
+          <div id="upload-fields" hidden>
+            <label for="video-file">เลือกวิดีโอจากเครื่อง</label>
+            <input type="file" name="video" id="video-file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov">
+            <p class="muted">MP4, WebM หรือ MOV · ไม่เกิน 100 MB · ประมวลผลไม่เกิน 120 วินาทีหรือ 5,400 เฟรม</p>
+            <label for="camera-id">รหัสกล้องของคลิป</label>
+            <input name="camera_id" id="camera-id" placeholder="เช่น CC-003 หรือ local-01" maxlength="100">
+            <p id="selected-camera" class="muted">เลือกจากแผนที่หรือพิมพ์รหัสเองได้ ถ้าคลิปมาจากอีกจุดให้แก้รหัสก่อนรัน</p>
+            <label class="check"><input type="checkbox" name="authorized" value="1"> ฉันมีสิทธิ์ประมวลผลคลิปนี้</label>
+          </div>
+          <label class="check"><input type="checkbox" name="export" value="1" id="export"> ตัดคลิปและบันทึกชุดข้อมูลบนเครื่องนี้</label>
+          <div id="rights-fields" hidden>
+            <label for="rights">ระบุสิทธิ์ในการเก็บคลิป</label>
+            <input id="rights" name="rights" maxlength="350" placeholder="เช่น คลิปถ่ายเองและมีสิทธิ์เก็บเพื่อวิจัย">
+            <p class="muted">คลิปที่ส่งออกยังไม่เบลอหน้าและป้ายทะเบียน อย่าเผยแพร่โดยไม่มีสิทธิ์</p>
+          </div>
+          <p class="muted">ค่าเริ่มต้นเก็บเฉพาะ CSV และ JSON ไฟล์ที่อัปโหลดจะถูกลบจากพื้นที่ชั่วคราวหลังประมวลผล</p>
+          <button type="submit" class="button primary" id="run">เริ่มนับรถ</button>
+          <p id="job-message" class="muted" role="status"></p>
+        </div>
+        <div class="preview-panel">
+          <div class="inline between preview-head"><strong>ตัวอย่างคลิปและเส้นนับ</strong><button type="button" id="draw" class="button outline small" disabled>กำหนดเส้นใหม่</button></div>
+          <div class="media" id="media">
+            <p id="media-placeholder" class="muted" hidden>เลือกไฟล์เพื่อดูตัวอย่าง</p>
+            <img id="demo-frame" src="/api/demo-frame" width="640" height="360" alt="เฟรมตัวอย่างรถจำลอง" draggable="false">
+            <video id="video" controls muted playsinline preload="metadata" hidden></video>
+            <svg id="draw-layer" aria-hidden="true"><line id="line"/><circle id="point-a" r="5"/><circle id="point-b" r="5"/></svg>
+          </div>
+          <p id="line-help" class="muted" role="status">เลือก “กำหนดเส้นใหม่” แล้วคลิกจุดต้นและปลายในภาพ 2 จุด</p>
+          <details><summary>แก้พิกัดเส้นแบบตัวเลข</summary>
+            <label for="line-fields">x1, y1, x2, y2 จากมุมซ้ายบน (ค่า 0–1)</label>
+            <input type="text" id="line-fields" name="line" value="0.5,0.15,0.5,0.85" required>
+          </details>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="results" hidden aria-labelledby="results-title">
+      <div class="section-head"><div><p class="eyebrow">03 / ผลการประมวลผล</p><h2 id="results-title">ผลนับรถข้ามเส้น</h2></div></div>
+      <p id="result-context" class="muted"></p>
+      <div id="metrics" class="metrics"></div>
+      <p id="result-classes" class="footnote"></p>
+      <p class="footnote">ผลนับเป็นค่าจากต้นแบบ ควรตรวจเทียบกับคนนับก่อนวัดความแม่นยำ</p>
+      <div id="downloads" class="inline downloads" aria-label="ดาวน์โหลดผลลัพธ์"></div>
+    </section>
+  </main>
+</body>
+</html>

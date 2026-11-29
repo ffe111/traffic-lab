@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+<title>Traffic Lab · เก็บข้อมูลจราจร</title>
+</head>
+<body>
+<aside class="rail" aria-label="แผงควบคุม Traffic Lab">
+  <div class="identity"><span class="brand" aria-hidden="true">TL</span><div><p class="kicker">TRAFFIC LAB / CAPTURE STUDIO</p><h1>เก็บข้อมูลจราจร</h1></div></div>
+  <section class="card" aria-labelledby="current-title">
+    <h2 id="current-title">กล้องที่เปิดอยู่</h2>
+    <p id="camera-name" class="camera-name">ยังไม่ได้เลือกกล้อง</p>
+    <p id="status" role="status" class="muted">กำลังเปิดเว็บกล้อง…</p>
+    <div class="actions">
+      <button id="photo" disabled>ถ่ายภาพนิ่ง</button>
+      <button id="start" class="record" disabled>● เริ่มอัด</button>
+    </div>
+    <p id="notice" role="status" class="notice"></p>
+  </section>
+  <section class="card" aria-labelledby="rec-title">
+    <h2 id="rec-title">กำลังอัดอยู่ <span id="rec-count">0</span></h2>
+    <p id="rec-empty" class="muted">ยังไม่มีกล้องที่กำลังอัด เริ่มอัดแล้วเลือกกล้องถัดไปในเว็บได้ทันที</p>
+    <ul id="recording"></ul>
+  </section>
+  <div class="toolbar">
+    <button id="reload" type="button">โหลดเว็บใหม่</button>
+    <button id="mode" type="button">ลองกล้องจำลอง</button>
+  </div>
+  <p class="muted">บันทึกเฉพาะกล้องและช่วงเวลาที่ได้รับอนุญาต</p>
+  <section class="library" aria-labelledby="recent-title">
+    <h2 id="recent-title">คลังไฟล์บันทึก</h2>
+    <p class="muted">ไฟล์จริงยังไม่เบลอใบหน้าและป้ายทะเบียน</p>
+    <button id="folder">เปิดโฟลเดอร์ชุดจริง</button>
+    <div class="library-filters" role="group" aria-label="ตัวกรองคลังไฟล์">
+      <label for="library-camera">กล้อง</label>
+      <select id="library-camera"><option value="">ทุกกล้อง</option></select>
+      <label for="library-date">วันที่บันทึก (เวลาเครื่อง)</label>
+      <input id="library-date" type="date">
+      <label class="picked-only"><input id="library-selected" type="checkbox"> เฉพาะคลิปที่คัดไว้</label>
+      <button id="library-clear" type="button">ล้างตัวกรอง</button>
+    </div>
+    <p id="file-message" role="status" class="muted"></p>
+    <p id="empty" class="muted" role="status">กำลังโหลดคลังไฟล์…</p>
+    <ul id="recent"></ul>
+    <button id="library-more" type="button" hidden>แสดงเพิ่ม</button>
+    </section>
+</aside>
+</body>
+</html>

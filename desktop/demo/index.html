@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traffic Lab · กล้องจำลอง</title>
+<style>
+:root{color-scheme:dark;background:#10222c;color:#e8f3ef;font:16px/1.5 system-ui,sans-serif}
+body{margin:0}main{width:min(900px,calc(100% - 48px));margin:26px auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1,p{margin:0}
+.badge{color:#a5f1cd;border:1px solid #468b72;border-radius:20px;padding:4px 12px;white-space:nowrap}
+video{display:block;width:100%;aspect-ratio:16/9;background:#1c343d;border-radius:12px;margin-top:16px}
+#status{color:#a5f1cd;margin-top:8px}.help{margin-top:8px;color:#c1d4d1}button{margin-top:8px}.picker{display:flex;gap:8px}.camera-item-active{outline:2px solid #a5f1cd}
+</style>
+<script src="/scene.js" defer></script>
+</head>
+<body><main>
+<header><h1>กล้องจราจรจำลอง</h1><p class="badge">SIM-001 · LOCAL WEBRTC</p></header>
+<p class="help">ภาพสร้างจากโปรแกรม ไม่ใช่กล้องพัทยาจริง</p>
+<div class="picker">
+<button type="button" class="camera-item" data-camera="SIM-001"><span class="camera-location">จำลองแยก A</span> · <span class="camera-name">SIM-001</span></button>
+<button type="button" class="camera-item" data-camera="SIM-002"><span class="camera-location">จำลองแยก B</span> · <span class="camera-name">SIM-002</span></button>
+</div>
+<video id="feed" autoplay muted playsinline></video>
+<p id="status" role="status">กำลังเชื่อมต่อ WebRTC บนเครื่องนี้…</p>
+<p class="help">ใช้ปุ่มบันทึกของ Traffic Lab เพื่อถ่ายภาพหรืออัดคลิป</p>
+</main></body></html>

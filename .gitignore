@@ -1,0 +1,18 @@
+# local data and models
+.local/
+runs/
+*.onnx
+.pi/
+
+# tooling
+.venv/
+__pycache__/
+node_modules/
+*.log
+
+# editor and OS
+.DS_Store
+Thumbs.db
+
+# internal working notes, not part of the published project
+HANDOFF.md

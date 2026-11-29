@@ -1,0 +1,20 @@
+{
+  "name": "traffic-lab-camera-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Local desktop viewer and opt-in dataset recorder for authorized traffic cameras",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "node desktop/launch.cjs",
+    "demo": "node desktop/launch.cjs --demo",
+    "studio": "node desktop/launch.cjs --studio",
+    "test": "node --test test_camera_handoff.cjs desktop/*.test.cjs",
+    "test:desktop": "node desktop/launch.cjs --test-runtime",
+    "test:studio": "node desktop/launch.cjs --test-studio",
+    "docs:screenshots": "node desktop/launch.cjs --docs-screenshots public && node desktop/launch.cjs --docs-screenshots demo"
+  },
+  "devDependencies": {
+    "electron": "45.5.0"
+  }
+}
